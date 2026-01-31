@@ -1,0 +1,26 @@
+[project]
+name = "crawer-nowcoder"
+version = "0.1.0"
+description = "牛客网招聘信息爬虫（带公司Logo）"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "zylar06" }]
+dependencies = [
+  "playwright>=1.40.0",
+]
+
+[project.scripts]
+nowcoder-cookie = "nowcoder_crawler.cli:cookie_main"
+nowcoder-crawl = "nowcoder_crawler.cli:crawl_main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
